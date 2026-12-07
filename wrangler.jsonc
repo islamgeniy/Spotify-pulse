@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spotify-pulse",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-03-01",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": [
+      "*/20 * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "spotify-pulse-db",
+      // Self-hosting: replace with your own database_id from `npx wrangler d1 create spotify-pulse-db`
+      "database_id": "63253c71-0931-48d3-bac1-71b40e5b7519",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Copy this file to .dev.vars for local development:
+#   cp .dev.vars.example .dev.vars
+#
+# Get SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from:
+#   https://developer.spotify.com/dashboard
+#
+# IMPORTANT (Spotify 2025/2026 OAuth rule):
+#   Spotify banned http://localhost! You MUST register explicit 127.0.0.1:
+#   Redirect URI (local):  http://127.0.0.1:8787/api/auth/callback
+#   Redirect URI (cloud):  https://<your-worker>.<your-subdomain>.workers.dev/api/auth/callback
+
+SPOTIFY_CLIENT_ID=your_spotify_client_id_here
+SPOTIFY_CLIENT_SECRET=your_spotify_client_secret_here
+SESSION_SECRET=replace_with_any_long_random_secret_string
+# Optional: lock this tracker exclusively to your Spotify username/ID (otherwise locks to first connected account)
+ALLOWED_SPOTIFY_USER_ID=
